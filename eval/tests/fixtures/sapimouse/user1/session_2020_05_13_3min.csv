@@ -1,0 +1,8 @@
+client timestamp,button,state,x,y
+0,NoButton,Move,100,100
+16,NoButton,Move,110,104
+32,NoButton,Move,125,110
+48,NoButton,Move,140,118
+64,NoButton,Move,150,120
+80,Left,Pressed,150,120
+150,Left,Released,150,120
