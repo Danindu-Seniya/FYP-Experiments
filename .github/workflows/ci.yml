@@ -15,9 +15,25 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Build first: the plugin and demo type-check against the built core package.
+      - run: npm run build
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @vpl/core -w @vpl/rrweb-plugin
+      - run: npx playwright install --with-deps chromium
+        working-directory: packages/demo
+      - run: npx playwright test --trace off
+        working-directory: packages/demo
 
   python:
     runs-on: ubuntu-latest

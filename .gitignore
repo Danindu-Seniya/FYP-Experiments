@@ -12,3 +12,5 @@ data/*
 !data/README.md
 results/*
 !results/README.md
+test-results/
+playwright-report/
