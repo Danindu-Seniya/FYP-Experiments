@@ -12,7 +12,7 @@ export type Emit = (event: eventWithTime, isCheckout?: boolean) => void;
 export interface CursorPrivacyOptions {
   /** Filter name from @vpl/core. Default: 'resynth'. */
   transform?: string;
-  /** Filter parameters. Default for resynth: Fitts durations, 50 ms sampling (rrweb's own rate). */
+  /** Filter parameters. Default for resynth: quantised durations (best trade-off in M4), 50 ms sampling (rrweb's own rate). */
   params?: Record<string, unknown>;
   /** Seed for the filter's randomness. Default: a fresh random seed per page load. */
   seed?: number;
@@ -78,7 +78,7 @@ function randomSeed(): number {
 export function createCursorPrivacy(options: CursorPrivacyOptions = {}): CursorPrivacy {
   const name = options.transform ?? 'resynth';
   const params =
-    options.params ?? (name === 'resynth' ? { duration: 'fitts', intervalMs: 50, intervalJitterMs: 2 } : {});
+    options.params ?? (name === 'resynth' ? { duration: 'quantise', intervalMs: 50, intervalJitterMs: 2 } : {});
   const transform = getTransform(name, params);
   const pauseMs = options.pauseMs ?? 300;
   const maxHoldMs = options.maxHoldMs ?? 5000;

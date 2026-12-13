@@ -1,0 +1,56 @@
+{
+  "experiment": "linkage",
+  "dataset": "balabit",
+  "transform": "identity",
+  "split": "last-session",
+  "seed": 0,
+  "trees": 300,
+  "commit": "424643b",
+  "seconds": 27.6,
+  "rows": [
+    {
+      "condition": "raw",
+      "window_movements": 5,
+      "n_users": 10,
+      "n_probes": 3104,
+      "top1": 0.6459407216494846,
+      "top5": 0.9768041237113402,
+      "mean_rank": 1.753221649484536,
+      "eer": 0.15014676403207333,
+      "chance_top1": 0.1
+    },
+    {
+      "condition": "raw",
+      "window_movements": 10,
+      "n_users": 10,
+      "n_probes": 1550,
+      "top1": 0.7238709677419355,
+      "top5": 0.9883870967741936,
+      "mean_rank": 1.5303225806451612,
+      "eer": 0.12462365591397849,
+      "chance_top1": 0.1
+    },
+    {
+      "condition": "raw",
+      "window_movements": 20,
+      "n_users": 10,
+      "n_probes": 772,
+      "top1": 0.7901554404145078,
+      "top5": 1.0,
+      "mean_rank": 1.3147668393782384,
+      "eer": 0.09096142774899252,
+      "chance_top1": 0.1
+    },
+    {
+      "condition": "raw",
+      "window_movements": null,
+      "n_users": 10,
+      "n_probes": 10,
+      "top1": 0.9,
+      "top5": 1.0,
+      "mean_rank": 1.1,
+      "eer": 0.016666666666666666,
+      "chance_top1": 0.1
+    }
+  ]
+}

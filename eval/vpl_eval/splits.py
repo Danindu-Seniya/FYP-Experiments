@@ -10,6 +10,8 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass
 
+import numpy as np
+
 from vpl_eval.schema import Session
 
 STRATEGIES = ("auto", "meta", "last-session", "time")
@@ -63,3 +65,16 @@ def split_sessions(
         probe=[s for s in probe if s.user_id in users],
         strategy=strategy,
     )
+
+
+def split_users(
+    sessions: list[Session], population_share: float = 0.3, seed: int = 0
+) -> tuple[list[Session], list[Session]]:
+    """Split people (not sessions) into a population group, used only to fit the
+    shared model and the bot detector, and an evaluation group for the attack."""
+    users = sorted({s.user_id for s in sessions})
+    rng = np.random.default_rng(seed)
+    rng.shuffle(users)
+    k = max(1, int(round(len(users) * population_share)))
+    pop = set(users[:k])
+    return [s for s in sessions if s.user_id in pop], [s for s in sessions if s.user_id not in pop]

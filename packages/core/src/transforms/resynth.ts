@@ -40,6 +40,8 @@ export const resynth: TransformFactory = (p) => {
       intervalMs: 16,
       intervalJitterMs: 1,
       bowSd: 0.06,
+      /** Velocity-peak shift: the profile is warped by u^w with log w ~ N(skewMean, skewSd). */
+      skewMean: 0,
       skewSd: 0.12,
       tremorPx: 0.6,
       pauseMs: 300,
@@ -74,9 +76,10 @@ export const resynth: TransformFactory = (p) => {
               : params.fittsA + params.fittsB * Math.log2(dist / params.fittsWidthPx + 1);
         duration = Math.min(duration, last.t - prev);
 
-        const start = last.t - duration;
+        // max() guards against floating-point rounding putting start before prev.
+        const start = Math.max(prev, last.t - duration);
         const bow = params.bowSd * gaussian(rng);
-        const warp = Math.exp(params.skewSd * gaussian(rng));
+        const warp = Math.exp(params.skewMean + params.skewSd * gaussian(rng));
         const nx = dist > 0 ? -dy / dist : 0;
         const ny = dist > 0 ? dx / dist : 0;
 

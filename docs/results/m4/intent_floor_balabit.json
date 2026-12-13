@@ -1,0 +1,77 @@
+{
+  "dataset": "balabit",
+  "features": [
+    "straight_distance",
+    "dir_sin",
+    "dir_cos",
+    "ends_in_press"
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "window_movements": 20,
+      "n_users": 7,
+      "n_probes": 503,
+      "top1": 0.37773359840954274,
+      "top5": 0.9204771371769384,
+      "mean_rank": 2.576540755467197,
+      "eer": 0.32355864811133206,
+      "chance_top1": 0.14285714285714285
+    },
+    {
+      "seed": 0,
+      "window_movements": null,
+      "n_users": 7,
+      "n_probes": 7,
+      "top1": 0.8571428571428571,
+      "top5": 1.0,
+      "mean_rank": 1.1428571428571428,
+      "eer": 0.03571428571428571,
+      "chance_top1": 0.14285714285714285
+    },
+    {
+      "seed": 1,
+      "window_movements": 20,
+      "n_users": 7,
+      "n_probes": 548,
+      "top1": 0.4470802919708029,
+      "top5": 0.9288321167883211,
+      "mean_rank": 2.322992700729927,
+      "eer": 0.28315085158150854,
+      "chance_top1": 0.14285714285714285
+    },
+    {
+      "seed": 1,
+      "window_movements": null,
+      "n_users": 7,
+      "n_probes": 7,
+      "top1": 1.0,
+      "top5": 1.0,
+      "mean_rank": 1.0,
+      "eer": 0.0,
+      "chance_top1": 0.14285714285714285
+    },
+    {
+      "seed": 2,
+      "window_movements": 20,
+      "n_users": 7,
+      "n_probes": 485,
+      "top1": 0.43711340206185567,
+      "top5": 0.9195876288659793,
+      "mean_rank": 2.4206185567010308,
+      "eer": 0.284020618556701,
+      "chance_top1": 0.14285714285714285
+    },
+    {
+      "seed": 2,
+      "window_movements": null,
+      "n_users": 7,
+      "n_probes": 7,
+      "top1": 1.0,
+      "top5": 1.0,
+      "mean_rank": 1.0,
+      "eer": 0.0,
+      "chance_top1": 0.14285714285714285
+    }
+  ]
+}

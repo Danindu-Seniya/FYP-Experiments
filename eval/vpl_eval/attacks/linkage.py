@@ -43,7 +43,17 @@ class LinkageResult:
 
 
 class LinkageAttack:
-    def __init__(self, n_estimators: int = 300, max_movements_per_user: int = 3000, seed: int = 0):
+    def __init__(
+        self,
+        n_estimators: int = 300,
+        max_movements_per_user: int = 3000,
+        seed: int = 0,
+        features: tuple[str, ...] | None = None,
+    ):
+        """``features`` restricts the attacker to a subset of FEATURE_NAMES."""
+        self.columns = (
+            None if features is None else np.array([FEATURE_NAMES.index(f) for f in features])
+        )
         self.max_movements_per_user = max_movements_per_user
         self.seed = seed
         self.model = RandomForestClassifier(
@@ -60,7 +70,7 @@ class LinkageAttack:
         xs, ys = [], []
         by_user: dict[str, list[np.ndarray]] = {}
         for s in enrol:
-            f = session_features(s)
+            f = self._cols(session_features(s))
             if len(f):
                 by_user.setdefault(s.user_id, []).append(f)
         for user, mats in by_user.items():
@@ -75,16 +85,24 @@ class LinkageAttack:
         self.users_ = self.model.classes_
         return self
 
+    def _cols(self, features: np.ndarray) -> np.ndarray:
+        return features if self.columns is None else features[:, self.columns]
+
+    def movement_log_proba(self, features: np.ndarray) -> np.ndarray:
+        """Log-probability per (movement, enrolled user). Predict once, slice per window.
+
+        ``features`` has all FEATURE_NAMES columns; the attacker's subset is taken here."""
+        return np.log(np.clip(self.model.predict_proba(self._cols(features)), 1e-6, 1.0))
+
     def score(self, features: np.ndarray) -> np.ndarray:
         """Score per enrolled user (higher = more likely) for one probe's movement features."""
-        proba = np.clip(self.model.predict_proba(features), 1e-6, 1.0)
-        return np.log(proba).mean(axis=0)
+        return self.movement_log_proba(features).mean(axis=0)
 
 
-def _windows(features: np.ndarray, k: int | None) -> list[np.ndarray]:
+def _windows(rows: np.ndarray, k: int | None) -> list[np.ndarray]:
     if k is None:
-        return [features] if len(features) else []
-    return [features[i : i + k] for i in range(0, len(features) - k + 1, k)]
+        return [rows] if len(rows) else []
+    return [rows[i : i + k] for i in range(0, len(rows) - k + 1, k)]
 
 
 def _eer(genuine: np.ndarray, impostor: np.ndarray) -> float:
@@ -95,18 +113,33 @@ def _eer(genuine: np.ndarray, impostor: np.ndarray) -> float:
     return float((fpr[i] + fnr[i]) / 2)
 
 
+def probe_log_proba(attack: LinkageAttack, probes: list[Session]) -> list[np.ndarray]:
+    """Per-movement log-probabilities for every probe, in one predict call."""
+    feats = [session_features(s) for s in probes]
+    sizes = [len(f) for f in feats]
+    if sum(sizes) == 0:
+        return [np.zeros((0, len(attack.users_ or []))) for _ in probes]
+    allp = attack.movement_log_proba(np.vstack([f for f in feats if len(f)]))
+    return np.split(allp, np.cumsum(sizes)[:-1]) if len(probes) > 1 else [allp]
+
+
 def evaluate_linkage(
-    attack: LinkageAttack, probes: list[Session], window_movements: int | None
+    attack: LinkageAttack,
+    probes: list[Session],
+    window_movements: int | None,
+    log_proba: list[np.ndarray] | None = None,
 ) -> LinkageResult:
+    """Pass ``log_proba`` from :func:`probe_log_proba` to reuse predictions across window sizes."""
     assert attack.users_ is not None, "fit the attack first"
     users = attack.users_
     index = {u: i for i, u in enumerate(users)}
+    log_proba = probe_log_proba(attack, probes) if log_proba is None else log_proba
     ranks, genuine, impostor = [], [], []
-    for s in probes:
+    for s, lp in zip(probes, log_proba, strict=True):
         if s.user_id not in index:
             continue
-        for w in _windows(session_features(s), window_movements):
-            scores = attack.score(w)
+        for w in _windows(lp, window_movements):
+            scores = w.mean(axis=0)
             true = index[s.user_id]
             # Rank 1 = best. Ties count against the attacker.
             ranks.append(int(np.sum(scores >= scores[true])))
@@ -126,4 +159,4 @@ def evaluate_linkage(
     )
 
 
-__all__ = ["FEATURE_NAMES", "LinkageAttack", "LinkageResult", "evaluate_linkage"]
+__all__ = ["FEATURE_NAMES", "LinkageAttack", "LinkageResult", "evaluate_linkage", "probe_log_proba"]

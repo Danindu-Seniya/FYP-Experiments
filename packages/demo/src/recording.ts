@@ -20,7 +20,7 @@ export function startRecording(): void {
   if (stopFn) return;
   const raw: eventWithTime[] = [];
   const protectedEvents: eventWithTime[] = [];
-  const privacy = createCursorPrivacy(); // resynth with Fitts durations, fresh seed
+  const privacy = createCursorPrivacy(); // resynth with quantised durations, fresh seed
   const protectedEmit = privacy.wrap((e) => protectedEvents.push(e as eventWithTime));
   stopFn =
     record({

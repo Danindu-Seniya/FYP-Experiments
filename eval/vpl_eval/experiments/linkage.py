@@ -19,7 +19,7 @@ import sys
 import time
 from pathlib import Path
 
-from vpl_eval.attacks import LinkageAttack, evaluate_linkage
+from vpl_eval.attacks import LinkageAttack, evaluate_linkage, probe_log_proba
 from vpl_eval.bridge import REPO_ROOT, apply_transform
 from vpl_eval.datasets import LOADERS
 from vpl_eval.splits import STRATEGIES, split_sessions
@@ -83,8 +83,9 @@ def main(argv: list[str] | None = None) -> int:
 
     rows = []
     for name, (attack, probes) in conditions.items():
+        lp = probe_log_proba(attack, probes)
         for k in _parse_windows(args.windows):
-            r = evaluate_linkage(attack, probes, k).to_dict()
+            r = evaluate_linkage(attack, probes, k, lp).to_dict()
             rows.append({"condition": name, **r})
             print(
                 f"  {name:6s} window={k or 'all':>4}  top1={r['top1']:.3f}  top5={r['top5']:.3f}  "

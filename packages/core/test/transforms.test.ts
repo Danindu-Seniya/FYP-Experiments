@@ -129,6 +129,22 @@ describe('resynth', () => {
   });
 });
 
+describe('fractional timestamps', () => {
+  it('resynth keeps order when the Fitts duration fills the whole gap', () => {
+    // Regression: start = end - (end - prev) rounded below prev for float times.
+    const samples: Sample[] = [
+      { t: 932.2108342964656, x: 1879.1, y: 857.98, kind: 'd' },
+      { t: 1022.0322674889218, x: 1879.1, y: 857.98, kind: 'u' },
+    ];
+    for (let i = 0; i < 12; i++) samples.push({ t: 1022.0322674889218 + 13.44 * (i + 1), x: 1879 + i, y: 857 + i, kind: 'm' });
+    const out = getTransform('resynth', { duration: 'fitts', fittsA: 0, fittsB: 420 }).apply(
+      { sessionId: 's', samples },
+      createRng(0),
+    );
+    expect(inOrder(out)).toBe(true);
+  });
+});
+
 describe('baselines', () => {
   const input = fixture(4);
 

@@ -22,6 +22,10 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 
 SAPIMOUSE_URL = "https://www.ms.sapientia.ro/~manyi/sapimouse/sapimouse.zip"
+# Copy of the raw SapiMouse logs inside a visualisation project (MIT). Used when the
+# official host is unreachable; verify with `--verify` against docs/data-manifest.txt.
+SAPIMOUSE_MIRROR_GIT = "https://github.com/jjmatthiesen/trajectoryAnimation_SapiMouse.git"
+SAPIMOUSE_MIRROR_COMMIT = "fc670c14cd4ffcd4290352c21e26d25899cf8fd3"
 BALABIT_GIT = "https://github.com/balabit/Mouse-Dynamics-Challenge.git"
 BOGAZICI_PAGE = "https://data.mendeley.com/datasets/w6cxr8yc7p"
 
@@ -47,6 +51,32 @@ def sapimouse() -> None:
     print(f"sapimouse: extracted to {dest}")
 
 
+def sapimouse_mirror() -> None:
+    dest = RAW / "sapimouse"
+    if dest.exists() and any(dest.iterdir()):
+        print(f"sapimouse: already in {dest}")
+        return
+    tmp = RAW / "_sapimouse_mirror"
+    subprocess.run(["git", "clone", "-q", SAPIMOUSE_MIRROR_GIT, str(tmp)], check=True)
+    subprocess.run(["git", "-C", str(tmp), "checkout", "-q", SAPIMOUSE_MIRROR_COMMIT], check=True)
+    shutil.copytree(tmp / "data" / "sapimouse", dest)
+    shutil.rmtree(tmp)
+    print(f"sapimouse: copied mirror into {dest}")
+
+
+def manifest(name: str) -> str:
+    """SHA-256 over every file of a dataset, in path order, for docs/data-manifest.txt."""
+    import hashlib
+
+    root = RAW / name
+    h = hashlib.sha256()
+    files = sorted(p for p in root.rglob("*") if p.is_file() and ".git" not in p.parts)
+    for p in files:
+        h.update(p.relative_to(root).as_posix().encode())
+        h.update(p.read_bytes())
+    return f"{name} {len(files)} files sha256={h.hexdigest()}"
+
+
 def balabit() -> None:
     dest = RAW / "balabit"
     if dest.exists():
@@ -67,14 +97,25 @@ def bogazici() -> None:
     )
 
 
-DATASETS = {"sapimouse": sapimouse, "balabit": balabit, "bogazici": bogazici}
+DATASETS = {
+    "sapimouse": sapimouse,
+    "sapimouse-mirror": sapimouse_mirror,
+    "balabit": balabit,
+    "bogazici": bogazici,
+}
 
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("datasets", nargs="*", metavar="DATASET", help=", ".join(DATASETS))
     p.add_argument("--list", action="store_true")
+    p.add_argument("--verify", action="store_true", help="print checksums of downloaded data")
     args = p.parse_args()
+    if args.verify:
+        for name in ("sapimouse", "balabit", "bogazici"):
+            if (RAW / name).exists():
+                print(manifest(name))
+        return 0
     if args.list or not args.datasets:
         print("available:", ", ".join(DATASETS))
         return 0
