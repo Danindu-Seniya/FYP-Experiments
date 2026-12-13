@@ -5,17 +5,19 @@
  * filter the browser runs.
  *
  *   vpl-transform --transform identity --seed 7 < in.jsonl > out.jsonl
+ *   vpl-transform --transform resynth --params '{"duration":"fitts"}' < in.jsonl
  */
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 import { createRng } from '../src/rng.js';
 import { formatSessionLine, parseSessionLine } from '../src/jsonl.js';
-import { getTransform, listTransforms } from '../src/transforms.js';
+import { getTransform, listTransforms } from '../src/transforms/registry.js';
 
 const { values } = parseArgs({
   options: {
     transform: { type: 'string', default: 'identity' },
     seed: { type: 'string', default: '0' },
+    params: { type: 'string', default: '{}' },
     list: { type: 'boolean', default: false },
   },
 });
@@ -25,7 +27,7 @@ if (values.list) {
   process.exit(0);
 }
 
-const transform = getTransform(values.transform);
+const transform = getTransform(values.transform, JSON.parse(values.params) as Record<string, unknown>);
 const seed = Number.parseInt(values.seed, 10);
 if (!Number.isInteger(seed)) throw new Error('--seed must be an integer');
 

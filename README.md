@@ -40,11 +40,18 @@ pip install -e ".[dev]" && pytest                 # Python harness
 # Pipeline check on synthetic users (not a result)
 python -m vpl_eval.experiments.linkage --dataset synthetic
 
+# Every filter against naive and filter-aware attackers
+python -m vpl_eval.experiments.compare --dataset synthetic
+pip install -e ".[plots]" && python -m vpl_eval.experiments.plot_paths
+
 # Baseline on real data
 python ../scripts/download_data.py sapimouse balabit
 python -m vpl_eval.experiments.linkage --dataset sapimouse --root ../data/raw/sapimouse
 python -m vpl_eval.experiments.linkage --dataset balabit --root ../data/raw/balabit
+python -m vpl_eval.experiments.compare --dataset sapimouse --root ../data/raw/sapimouse
 ```
+
+Filters and their parameters: [docs/filters.md](docs/filters.md).
 
 ## Milestones (to the IPD, 28 Jan 2027)
 

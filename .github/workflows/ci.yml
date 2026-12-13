@@ -43,4 +43,6 @@ jobs:
       - run: ruff format --check . ../scripts
       - run: pytest -q
       - name: Smoke run on synthetic users
-        run: python -m vpl_eval.experiments.linkage --dataset synthetic --trees 50 --out /tmp/results
+        run: |
+          python -m vpl_eval.experiments.linkage --dataset synthetic --trees 50 --out /tmp/results
+          python -m vpl_eval.experiments.compare --dataset synthetic --trees 50 --filters identity,resynth --out /tmp/results
