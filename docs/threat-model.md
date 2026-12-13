@@ -31,9 +31,9 @@ visitor logs in on one site), and wants to link the rest.
 
 | Attack | Trained on | Tested on | Milestone |
 | --- | --- | --- | --- |
-| Raw baseline | raw enrolment | raw probes | M1 |
-| Naive | raw enrolment | filtered probes | M2 |
-| Aware | filtered enrolment | filtered probes | M2 |
+| Raw baseline | raw enrolment | raw probes | M1 (done) |
+| Naive | raw enrolment | filtered probes | M2 (done) |
+| Aware | filtered enrolment | filtered probes | M2 (done) |
 | Denoising | filtered enrolment, smoothed | filtered probes, smoothed | after IPD |
 | Sequence model | raw or filtered sequences | filtered probes | after IPD |
 

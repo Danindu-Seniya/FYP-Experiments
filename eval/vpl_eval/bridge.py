@@ -6,6 +6,7 @@ the same code the rrweb plugin runs in the browser, via the vpl-transform CLI.
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -21,7 +22,12 @@ def cli_path() -> Path:
     return Path(os.environ.get("VPL_TRANSFORM_CLI", DEFAULT_CLI))
 
 
-def apply_transform(sessions: list[Session], transform: str, seed: int = 0) -> list[Session]:
+def apply_transform(
+    sessions: list[Session],
+    transform: str,
+    seed: int = 0,
+    params: dict[str, object] | None = None,
+) -> list[Session]:
     cli = cli_path()
     node = shutil.which("node")
     if node is None:
@@ -30,7 +36,16 @@ def apply_transform(sessions: list[Session], transform: str, seed: int = 0) -> l
         raise RuntimeError(f"{cli} not found; run `npm install && npm run build` at the repo root")
     payload = "".join(to_wire(s) + "\n" for s in sessions)
     proc = subprocess.run(
-        [node, str(cli), "--transform", transform, "--seed", str(seed)],
+        [
+            node,
+            str(cli),
+            "--transform",
+            transform,
+            "--seed",
+            str(seed),
+            "--params",
+            json.dumps(params or {}),
+        ],
         input=payload,
         capture_output=True,
         text=True,
