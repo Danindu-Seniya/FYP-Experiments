@@ -1,0 +1,24 @@
+{
+  "name": "@vpl/core",
+  "version": "0.1.0",
+  "description": "Cursor trajectory schema, movement segmentation and privacy transforms shared by the rrweb plugin and the evaluation harness.",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "bin": {
+    "vpl-transform": "dist/bin/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

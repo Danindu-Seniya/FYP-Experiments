@@ -1,0 +1,5 @@
+action,timestamp,x,y,button,state,window
+Move,1000,10,10,NoButton,Move,Chrome
+Move,1016,12,11,NoButton,Move,Chrome
+Move,1032,15,13,NoButton,Move,Chrome
+Click,1100,15,13,Left,Pressed,Chrome

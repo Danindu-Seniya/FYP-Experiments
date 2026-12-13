@@ -1,0 +1,9 @@
+record timestamp,client timestamp,button,state,x,y
+0.0,0.0,NoButton,Move,588,1048
+0.1,0.016,NoButton,Move,590,1040
+0.1,0.032,NoButton,Move,595,1030
+0.2,0.048,NoButton,Move,65535,65535
+0.2,0.064,NoButton,Move,600,1020
+0.3,0.080,Scroll,Down,600,1020
+0.3,0.096,Left,Pressed,600,1020
+0.4,0.180,Left,Released,600,1020
