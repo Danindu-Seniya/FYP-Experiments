@@ -1,0 +1,56 @@
+{
+  "experiment": "linkage",
+  "dataset": "sapimouse",
+  "transform": "identity",
+  "split": "meta",
+  "seed": 0,
+  "trees": 300,
+  "commit": "424643b",
+  "seconds": 23.0,
+  "rows": [
+    {
+      "condition": "raw",
+      "window_movements": 5,
+      "n_users": 118,
+      "n_probes": 1424,
+      "top1": 0.3792134831460674,
+      "top5": 0.6039325842696629,
+      "mean_rank": 12.710674157303371,
+      "eer": 0.1849040862383559,
+      "chance_top1": 0.00847457627118644
+    },
+    {
+      "condition": "raw",
+      "window_movements": 10,
+      "n_users": 118,
+      "n_probes": 685,
+      "top1": 0.472992700729927,
+      "top5": 0.6686131386861314,
+      "mean_rank": 9.458394160583941,
+      "eer": 0.15930500966997319,
+      "chance_top1": 0.00847457627118644
+    },
+    {
+      "condition": "raw",
+      "window_movements": 20,
+      "n_users": 118,
+      "n_probes": 311,
+      "top1": 0.5466237942122186,
+      "top5": 0.7170418006430869,
+      "mean_rank": 7.565916398713826,
+      "eer": 0.12791656360788195,
+      "chance_top1": 0.00847457627118644
+    },
+    {
+      "condition": "raw",
+      "window_movements": null,
+      "n_users": 118,
+      "n_probes": 118,
+      "top1": 0.6186440677966102,
+      "top5": 0.8305084745762712,
+      "mean_rank": 4.5508474576271185,
+      "eer": 0.10057221497899461,
+      "chance_top1": 0.00847457627118644
+    }
+  ]
+}

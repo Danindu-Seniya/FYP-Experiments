@@ -43,7 +43,17 @@ class LinkageResult:
 
 
 class LinkageAttack:
-    def __init__(self, n_estimators: int = 300, max_movements_per_user: int = 3000, seed: int = 0):
+    def __init__(
+        self,
+        n_estimators: int = 300,
+        max_movements_per_user: int = 3000,
+        seed: int = 0,
+        features: tuple[str, ...] | None = None,
+    ):
+        """``features`` restricts the attacker to a subset of FEATURE_NAMES."""
+        self.columns = (
+            None if features is None else np.array([FEATURE_NAMES.index(f) for f in features])
+        )
         self.max_movements_per_user = max_movements_per_user
         self.seed = seed
         self.model = RandomForestClassifier(
@@ -60,7 +70,7 @@ class LinkageAttack:
         xs, ys = [], []
         by_user: dict[str, list[np.ndarray]] = {}
         for s in enrol:
-            f = session_features(s)
+            f = self._cols(session_features(s))
             if len(f):
                 by_user.setdefault(s.user_id, []).append(f)
         for user, mats in by_user.items():
@@ -75,9 +85,14 @@ class LinkageAttack:
         self.users_ = self.model.classes_
         return self
 
+    def _cols(self, features: np.ndarray) -> np.ndarray:
+        return features if self.columns is None else features[:, self.columns]
+
     def movement_log_proba(self, features: np.ndarray) -> np.ndarray:
-        """Log-probability per (movement, enrolled user). Predict once, slice per window."""
-        return np.log(np.clip(self.model.predict_proba(features), 1e-6, 1.0))
+        """Log-probability per (movement, enrolled user). Predict once, slice per window.
+
+        ``features`` has all FEATURE_NAMES columns; the attacker's subset is taken here."""
+        return np.log(np.clip(self.model.predict_proba(self._cols(features)), 1e-6, 1.0))
 
     def score(self, features: np.ndarray) -> np.ndarray:
         """Score per enrolled user (higher = more likely) for one probe's movement features."""

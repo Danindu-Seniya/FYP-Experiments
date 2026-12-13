@@ -29,3 +29,13 @@ def test_experiment_cli_writes_results(tmp_path):
     (out,) = tmp_path.glob("*.json")
     data = json.loads(out.read_text())
     assert data["rows"][0]["condition"] == "raw"
+
+
+def test_attack_can_be_limited_to_a_feature_subset():
+    split = split_sessions(make_dataset(n_users=5, sessions_per_user=2, n_movements=15, seed=2))
+    attack = LinkageAttack(n_estimators=20, seed=0, features=("dir_sin", "dir_cos")).fit(
+        split.enrol
+    )
+    assert attack.model.n_features_in_ == 2
+    r = evaluate_linkage(attack, split.probe, window_movements=5)
+    assert r.n_probes > 0

@@ -49,9 +49,24 @@ python ../scripts/download_data.py sapimouse balabit
 python -m vpl_eval.experiments.linkage --dataset sapimouse --root ../data/raw/sapimouse
 python -m vpl_eval.experiments.linkage --dataset balabit --root ../data/raw/balabit
 python -m vpl_eval.experiments.compare --dataset sapimouse --root ../data/raw/sapimouse
+
+# Full M4 evaluation (privacy, utility, humanness), about 15 min per dataset
+python -m vpl_eval.experiments.evaluate --dataset sapimouse --root ../data/raw/sapimouse --seeds 0,1,2
 ```
 
+If the SapiMouse host is unreachable, `python ../scripts/download_data.py sapimouse-mirror`
+fetches a public copy; see `docs/datasets.md`.
+
 Filters and their parameters: [docs/filters.md](docs/filters.md).
+
+## Results so far (M4)
+
+On SapiMouse (83 people, 3 seeds), re-synthesis cuts cross-session linkage by a
+filter-aware attacker from 56% to 8% for 20-movement probes. The best existing
+technique reaches 25%. Clicks are unchanged. Details, Balabit, limits:
+[docs/results/m4-results.md](docs/results/m4-results.md).
+
+![M4 SapiMouse](docs/figures/m4-sapimouse.png)
 
 ## Using the plugin
 
@@ -59,7 +74,7 @@ Filters and their parameters: [docs/filters.md](docs/filters.md).
 import { record } from 'rrweb';
 import { createCursorPrivacy } from '@vpl/rrweb-plugin';
 
-const privacy = createCursorPrivacy(); // resynth with Fitts durations
+const privacy = createCursorPrivacy(); // resynth with quantised durations
 record({ emit: privacy.wrap((event) => upload(event)), sampling: { mousemove: 50 } });
 addEventListener('pagehide', () => privacy.flush());
 ```

@@ -1,0 +1,4 @@
+# SHA-256 of the raw data used for docs/results (python scripts/download_data.py --verify).
+# sapimouse = the mirror at commit fc670c1; the official zip names files differently, so its hash differs.
+sapimouse 244 files sha256=e0fec32d63266f0f45346d164807bc7d5fbe8c8adaf11840d1dd6d74928b8c9d
+balabit 1678 files sha256=96720439f4317c43ab7f63f8cfd5537c51a1784be8ddf4228a88a3a1ee140fa0

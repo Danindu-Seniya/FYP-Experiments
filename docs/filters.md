@@ -33,13 +33,16 @@ For each movement (a run of moves ending at a press or a 300 ms pause):
    they vary like human movement but say nothing about the person.
 4. **Sampling:** fixed `intervalMs` (16) with `intervalJitterMs` (1) of jitter.
 
-The defaults are placeholders from the motor-control literature. M4 fits them on
-people who are held out of the attack's evaluation, so the shared model is not
-tuned on the people it is tested against.
+The defaults come from the motor-control literature. `eval/vpl_eval/population.py`
+fits them (plus `skewMean`) on people held out of the attack's evaluation; on
+SapiMouse the fitted and default models give the same privacy (see
+`docs/results/m4-results.md`).
 
-Known limits, to address after IPD: sub-movements and overshoot are not
-modelled, so paths may look too smooth to a bot detector (M4 measures this);
-`quantise` still leaks each person's speed through duration (see
-`docs/results/m2-synthetic.md`).
+Recommended setting from M4: `duration: "quantise"`. On real data it is as
+private as `fitts` and keeps time-to-click within about 12 ms (`fitts`: about 157 ms).
+
+Known limits: sub-movements and overshoot are not modelled. A detector trained
+for this filter can tell its output from real movement (AUC 1.0), although a
+generic bot detector accepts it as human.
 
 ![Raw and filtered paths](figures/m2-paths-synthetic.png)
