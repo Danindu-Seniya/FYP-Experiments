@@ -20,13 +20,13 @@ Public datasets only. The project never infers stress, emotion or any personal a
 
 ```text
 packages/core/   TypeScript: trajectory schema, segmentation, transforms, vpl-transform CLI
+packages/rrweb-plugin/  wraps rrweb's emit and filters cursor events before upload; analytics helpers
+packages/demo/   fictional shop recorded with rrweb; raw vs protected replay, heatmaps, rage clicks
 eval/            Python: dataset loaders, linkage attacks, metrics, experiments
 scripts/         dataset download
 docs/            threat model, dataset register, schema, decision records
 data/, results/  local only, not committed
 ```
-
-Planned: `packages/rrweb-plugin` and `packages/demo` (M3).
 
 ## Quick start
 
@@ -52,6 +52,33 @@ python -m vpl_eval.experiments.compare --dataset sapimouse --root ../data/raw/sa
 ```
 
 Filters and their parameters: [docs/filters.md](docs/filters.md).
+
+## Using the plugin
+
+```ts
+import { record } from 'rrweb';
+import { createCursorPrivacy } from '@vpl/rrweb-plugin';
+
+const privacy = createCursorPrivacy(); // resynth with Fitts durations
+record({ emit: privacy.wrap((event) => upload(event)), sampling: { mousemove: 50 } });
+addEventListener('pagehide', () => privacy.flush());
+```
+
+Mouse moves are held until each movement ends (a press, a 300 ms pause or 5 s),
+filtered, and packed back into the same rrweb events. Everything else passes
+through unchanged, and clicks keep their exact position and time.
+
+## Demo
+
+```bash
+npm install && npm run build
+npm run dev -w @vpl/demo          # http://127.0.0.1:5173
+```
+
+Shop for a bit, check out, then press "Stop recording and compare". You'll see the
+same visit replayed raw and protected, with heatmaps and click metrics.
+
+![Demo](docs/figures/m3-demo.png)
 
 ## Milestones (to the IPD, 28 Jan 2027)
 

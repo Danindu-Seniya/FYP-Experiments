@@ -1,0 +1,26 @@
+{
+  "name": "@vpl/rrweb-plugin",
+  "version": "0.1.0",
+  "description": "Filters rrweb cursor events in the browser, before they are uploaded, so that cursor paths cannot link sessions to a person.",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@rrweb/types": "^2.4.0",
+    "@vpl/core": "0.1.0"
+  },
+  "devDependencies": {
+    "rrweb": "^2.4.0"
+  },
+  "peerDependencies": {
+    "rrweb": "^2.0.0"
+  }
+}
