@@ -67,3 +67,7 @@ jobs:
         run: |
           python -m vpl_eval.experiments.linkage --dataset synthetic --trees 50 --out /tmp/results
           python -m vpl_eval.experiments.compare --dataset synthetic --trees 50 --filters identity,resynth --out /tmp/results
+      - name: rrweb plugin contract check on synthetic sessions
+        run: |
+          python -m vpl_eval.experiments.export_jsonl --dataset synthetic --out /tmp/results/synthetic.jsonl
+          node ../packages/rrweb-plugin/scripts/replay-check.mjs /tmp/results/synthetic.jsonl

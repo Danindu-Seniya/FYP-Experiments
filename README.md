@@ -66,6 +66,11 @@ filter-aware attacker from 56% to 8% for 20-movement probes. The best existing
 technique reaches 25%. Clicks are unchanged. Details, Balabit, limits:
 [docs/results/m4-results.md](docs/results/m4-results.md).
 
+The shipped plugin passes its contract on every real session (236 SapiMouse,
+65 Balabit: clicks and all non-cursor events unchanged, `identity` lossless) and
+costs about 2 ms of CPU per minute of recording:
+[docs/results/plugin-real-data.md](docs/results/plugin-real-data.md).
+
 ![M4 SapiMouse](docs/figures/m4-sapimouse.png)
 
 ## Using the plugin

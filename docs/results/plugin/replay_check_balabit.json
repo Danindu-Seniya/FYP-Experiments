@@ -1,0 +1,30 @@
+{
+  "input": "results/balabit.jsonl",
+  "sessions": 65,
+  "recorded_minutes": 10625.4,
+  "events_in": 549856,
+  "events_out": 549786,
+  "movements": 295694,
+  "contract_failures": 0,
+  "failures": [],
+  "cpu_ms_per_recorded_minute": {
+    "median": 0.439,
+    "p95": 0.835,
+    "max": 1.129
+  },
+  "emit_call_ms": {
+    "p50": 0.003,
+    "p99": 0.021,
+    "max": 4.934
+  },
+  "hold_ms": {
+    "p50": 0,
+    "p95": 300,
+    "max": 597
+  },
+  "move_heatmap_overlap": {
+    "median": 0.901,
+    "min": 0.853
+  },
+  "node": "v22.23.5"
+}
