@@ -113,12 +113,13 @@ export function createCursorPrivacy(options: CursorPrivacyOptions = {}): CursorP
   function rewrite(batch: Held[]): void {
     const moves = batch.filter((h) => isMouseMove(h.event)).map((h) => h.event);
     if (moves.length === 0) return;
-    const original: (mousePosition & { t: number })[] = [];
-    for (const e of moves) {
+    const original: (mousePosition & { t: number; event: number })[] = [];
+    moves.forEach((e, event) => {
       for (const p of (e.data as { positions: mousePosition[] }).positions) {
-        original.push({ ...p, t: e.timestamp + p.timeOffset });
+        original.push({ ...p, t: e.timestamp + p.timeOffset, event });
       }
-    }
+    });
+    // Stable sort: positions with the same time keep their event order.
     original.sort((a, b) => a.t - b.t);
     stats.positionsIn += original.length;
     stats.movements++;
@@ -132,14 +133,21 @@ export function createCursorPrivacy(options: CursorPrivacyOptions = {}): CursorP
     const session: Session = { sessionId: 'live', samples };
     const filtered = transform.apply(session, rng).samples.filter((s) => s.kind === 'm');
 
+    // Each new position goes into the event that held the first original
+    // position at or after its time. An exact time match uses up that original
+    // position, so two positions recorded in the same millisecond but sent in
+    // different events stay in their own events, and identity is lossless.
     const buckets: mousePosition[][] = moves.map(() => []);
-    let k = 0;
+    let j = 0;
     let lastT = -Infinity;
     for (const s of filtered) {
       // rrweb stores whole milliseconds; keep order after rounding.
       const t = Math.max(Math.round(s.t), lastT);
       lastT = t;
-      while (k < moves.length - 1 && (moves[k] as eventWithTime).timestamp < t) k++;
+      while (j < original.length && (original[j] as { t: number }).t < t) j++;
+      const match = original[Math.min(j, original.length - 1)] as { t: number; event: number };
+      if (j < original.length && match.t === t) j++;
+      const k = match.event;
       const e = moves[k] as eventWithTime;
       buckets[k]?.push({ x: Math.round(s.x), y: Math.round(s.y), id: nearestId(original, s), timeOffset: Math.min(0, t - e.timestamp) });
     }

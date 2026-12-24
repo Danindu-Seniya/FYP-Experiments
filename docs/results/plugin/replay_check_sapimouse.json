@@ -1,0 +1,30 @@
+{
+  "input": "results/sapimouse.jsonl",
+  "sessions": 236,
+  "recorded_minutes": 506.7,
+  "events_in": 156001,
+  "events_out": 155623,
+  "movements": 42510,
+  "contract_failures": 0,
+  "failures": [],
+  "cpu_ms_per_recorded_minute": {
+    "median": 1.728,
+    "p95": 3.037,
+    "max": 4.552
+  },
+  "emit_call_ms": {
+    "p50": 0.003,
+    "p99": 0.021,
+    "max": 3.212
+  },
+  "hold_ms": {
+    "p50": 0,
+    "p95": 300,
+    "max": 599
+  },
+  "move_heatmap_overlap": {
+    "median": 0.602,
+    "min": 0.384
+  },
+  "node": "v22.23.5"
+}

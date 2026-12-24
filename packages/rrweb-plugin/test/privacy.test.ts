@@ -79,6 +79,21 @@ describe('createCursorPrivacy', () => {
     expect(run('identity', input).out).toEqual(input);
   });
 
+  it('with identity, keeps a position in its own event when it shares a millisecond with the previous event', () => {
+    // Found on real SapiMouse sessions: rrweb sent an event at t=1368 and the
+    // next event's first position was also recorded at t=1368.
+    const move = (timestamp: number, offsets: number[], x0: number): eventWithTime => ({
+      type: EventType.IncrementalSnapshot,
+      timestamp,
+      data: {
+        source: IncrementalSource.MouseMove,
+        positions: offsets.map((timeOffset, i) => ({ x: x0 + i * 10, y: 100, id: 7, timeOffset })),
+      },
+    });
+    const input = [move(1368, [-100, -50], 100), move(1500, [-132, -50, 0], 200)];
+    expect(run('identity', input).out).toEqual(input);
+  });
+
   it('does not mutate the caller’s events', () => {
     const input = stream();
     const copy = structuredClone(input);
