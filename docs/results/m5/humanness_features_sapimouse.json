@@ -1,0 +1,88 @@
+{
+  "filter": "resynth:{\"duration\":\"quantise\",\"$population\":true}",
+  "single": {
+    "duration_ms": 0.5166536325,
+    "n_samples": 0.55756304375,
+    "path_length": 0.55933656625,
+    "straight_distance": 0.5182342637499999,
+    "straightness": 0.5837918175000001,
+    "max_deviation_ratio": 0.5004012987500001,
+    "dir_sin": 0.500437185,
+    "dir_cos": 0.50053817375,
+    "v_mean": 0.61608752,
+    "v_std": 0.6821822025,
+    "v_max": 0.67531957375,
+    "time_to_v_max_ratio": 0.5666103124999999,
+    "a_mean": 0.5348300024999999,
+    "a_std": 0.6133998225,
+    "a_max": 0.6470220200000001,
+    "a_min": 0.7220252625,
+    "accel_time_ratio": 0.5144141125,
+    "jerk_mean": 0.75287871,
+    "jerk_std": 0.500589555,
+    "turn_mean": 0.97998264875,
+    "turn_std": 0.9646598625,
+    "curvature_mean": 0.8578739375,
+    "curvature_std": 0.7554026925,
+    "sample_dt_mean": 0.8541315399999999,
+    "sample_dt_std": 0.8156565075000001,
+    "ends_in_press": 0.5108250000000001
+  },
+  "steps": [
+    {
+      "removed": [],
+      "auc": 0.9998813999999999
+    },
+    {
+      "removed": [
+        "turn_mean"
+      ],
+      "auc": 0.9998791100000002
+    },
+    {
+      "removed": [
+        "turn_mean",
+        "turn_std"
+      ],
+      "auc": 0.9997085437500001
+    },
+    {
+      "removed": [
+        "turn_mean",
+        "turn_std",
+        "curvature_mean"
+      ],
+      "auc": 0.9996476450000001
+    },
+    {
+      "removed": [
+        "turn_mean",
+        "turn_std",
+        "curvature_mean",
+        "sample_dt_mean"
+      ],
+      "auc": 0.9992242775000001
+    },
+    {
+      "removed": [
+        "turn_mean",
+        "turn_std",
+        "curvature_mean",
+        "sample_dt_mean",
+        "sample_dt_std"
+      ],
+      "auc": 0.9977140375000002
+    },
+    {
+      "removed": [
+        "turn_mean",
+        "turn_std",
+        "curvature_mean",
+        "sample_dt_mean",
+        "sample_dt_std",
+        "curvature_std"
+      ],
+      "auc": 0.99757498875
+    }
+  ]
+}

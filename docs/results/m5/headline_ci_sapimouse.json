@@ -1,0 +1,78 @@
+{
+  "experiment": "headline_ci",
+  "dataset": "sapimouse",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "window_movements": 20,
+  "trees": 200,
+  "bootstrap": 5000,
+  "people": 116,
+  "windows_per_filter": {
+    "raw (no filter)": 665,
+    "noise 20 px / 20 ms (best baseline)": 667,
+    "resynth (plugin default)": 707
+  },
+  "commit": "501ef2d",
+  "seconds": 112.9,
+  "rows": [
+    {
+      "filter": "identity",
+      "label": "raw (no filter)",
+      "top1": 0.5609022556390978,
+      "ci95": [
+        0.49537001203990366,
+        0.6267435148437563
+      ]
+    },
+    {
+      "filter": "noise:{\"sigmaPx\":20,\"sigmaMs\":20}",
+      "label": "noise 20 px / 20 ms (best baseline)",
+      "top1": 0.25037481259370314,
+      "ci95": [
+        0.19363928771210143,
+        0.3117085035585169
+      ]
+    },
+    {
+      "filter": "resynth:{\"duration\":\"quantise\",\"$population\":true}",
+      "label": "resynth (plugin default)",
+      "top1": 0.08203677510608204,
+      "ci95": [
+        0.05570126722875751,
+        0.11095533121131222
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "a": "raw (no filter)",
+      "b": "noise 20 px / 20 ms (best baseline)",
+      "difference": 0.31052744304539465,
+      "ci95": [
+        0.25777899375139146,
+        0.36493475129693553
+      ]
+    },
+    {
+      "a": "raw (no filter)",
+      "b": "resynth (plugin default)",
+      "difference": 0.47886548053301575,
+      "ci95": [
+        0.41458979619516495,
+        0.5441008271844051
+      ]
+    },
+    {
+      "a": "noise 20 px / 20 ms (best baseline)",
+      "b": "resynth (plugin default)",
+      "difference": 0.1683380374876211,
+      "ci95": [
+        0.1188310185295895,
+        0.22318861815271923
+      ]
+    }
+  ]
+}

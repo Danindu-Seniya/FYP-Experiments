@@ -1,0 +1,121 @@
+{
+  "experiment": "leakage",
+  "dataset": "balabit",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "window_movements": 20,
+  "trees": 200,
+  "commit": "501ef2d",
+  "seconds": 110.8,
+  "groups": {
+    "intent": [
+      "straight_distance",
+      "dir_sin",
+      "dir_cos",
+      "ends_in_press"
+    ],
+    "intent+timing": [
+      "straight_distance",
+      "dir_sin",
+      "dir_cos",
+      "ends_in_press",
+      "duration_ms",
+      "n_samples"
+    ],
+    "all": "all",
+    "path": [
+      "path_length",
+      "straightness",
+      "max_deviation_ratio",
+      "v_mean",
+      "v_std",
+      "v_max",
+      "time_to_v_max_ratio",
+      "a_mean",
+      "a_std",
+      "a_max",
+      "a_min",
+      "accel_time_ratio",
+      "jerk_mean",
+      "jerk_std",
+      "turn_mean",
+      "turn_std",
+      "curvature_mean",
+      "curvature_std",
+      "sample_dt_mean",
+      "sample_dt_std"
+    ]
+  },
+  "summary": [
+    {
+      "filter": "resynth:{\"duration\":\"fitts\",\"fittsA\":0,\"fittsB\":60,\"$population\":true}",
+      "label": "resynth:{\"duration\":\"fitts\",\"fittsA\":0,\"fittsB\":60,\"$population\":true}",
+      "seeds": 3,
+      "intent_top1_w20": 0.5643302038160208,
+      "intent_top1_w20_sd": 0.05845371814890607,
+      "intent_top1_all": 0.8571428571428572,
+      "intent_top1_all_sd": 0.11664236870396084,
+      "chance_top1": 0.14285714285714285,
+      "chance_top1_sd": 0.0,
+      "intent+timing_top1_w20": 0.5495034560049797,
+      "intent+timing_top1_w20_sd": 0.05188362248416391,
+      "intent+timing_top1_all": 0.9047619047619048,
+      "intent+timing_top1_all_sd": 0.13468700594029476,
+      "all_top1_w20": 0.51917082596148,
+      "all_top1_w20_sd": 0.031953247839910055,
+      "all_top1_all": 0.7142857142857143,
+      "all_top1_all_sd": 0.3086066999241838,
+      "path_top1_w20": 0.3002613459751851,
+      "path_top1_w20_sd": 0.043300570853943295,
+      "path_top1_all": 0.42857142857142855,
+      "path_top1_all_sd": 0.3086066999241838
+    }
+  ],
+  "rows": [
+    {
+      "filter": "resynth:{\"duration\":\"fitts\",\"fittsA\":0,\"fittsB\":60,\"$population\":true}",
+      "label": "resynth:{\"duration\":\"fitts\",\"fittsA\":0,\"fittsB\":60,\"$population\":true}",
+      "seed": 0,
+      "intent_top1_w20": 0.6044776119402985,
+      "intent_top1_all": 0.7142857142857143,
+      "chance_top1": 0.14285714285714285,
+      "intent+timing_top1_w20": 0.6044776119402985,
+      "intent+timing_top1_all": 0.7142857142857143,
+      "all_top1_w20": 0.4925373134328358,
+      "all_top1_all": 0.2857142857142857,
+      "path_top1_w20": 0.3283582089552239,
+      "path_top1_all": 0.2857142857142857
+    },
+    {
+      "filter": "resynth:{\"duration\":\"fitts\",\"fittsA\":0,\"fittsB\":60,\"$population\":true}",
+      "label": "resynth:{\"duration\":\"fitts\",\"fittsA\":0,\"fittsB\":60,\"$population\":true}",
+      "seed": 1,
+      "intent_top1_w20": 0.4816753926701571,
+      "intent_top1_all": 1.0,
+      "chance_top1": 0.14285714285714285,
+      "intent+timing_top1_w20": 0.4799301919720768,
+      "intent+timing_top1_all": 1.0,
+      "all_top1_w20": 0.5008726003490401,
+      "all_top1_all": 1.0,
+      "path_top1_w20": 0.23909249563699825,
+      "path_top1_all": 0.8571428571428571
+    },
+    {
+      "filter": "resynth:{\"duration\":\"fitts\",\"fittsA\":0,\"fittsB\":60,\"$population\":true}",
+      "label": "resynth:{\"duration\":\"fitts\",\"fittsA\":0,\"fittsB\":60,\"$population\":true}",
+      "seed": 2,
+      "intent_top1_w20": 0.6068376068376068,
+      "intent_top1_all": 0.8571428571428571,
+      "chance_top1": 0.14285714285714285,
+      "intent+timing_top1_w20": 0.5641025641025641,
+      "intent+timing_top1_all": 1.0,
+      "all_top1_w20": 0.5641025641025641,
+      "all_top1_all": 0.8571428571428571,
+      "path_top1_w20": 0.3333333333333333,
+      "path_top1_all": 0.14285714285714285
+    }
+  ]
+}

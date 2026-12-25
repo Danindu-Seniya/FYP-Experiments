@@ -73,6 +73,22 @@ costs about 2 ms of CPU per minute of recording:
 
 ![M4 SapiMouse](docs/figures/m4-sapimouse.png)
 
+Where identity still leaks, which parts of the filter matter, 95% intervals
+across people and why a filter-aware detector still spots filtered movement:
+[docs/results/m5-evidence.md](docs/results/m5-evidence.md).
+
+## Auditing your own recordings
+
+```bash
+cd eval
+# recordings/<pseudonymous person>/<session>.json, each an rrweb event array
+python -m vpl_eval.audit --root recordings/ --out audit.md
+```
+
+The audit reads only cursor events. It reports how many sessions an attacker
+links to the right person on the raw data, and on the plugin's output with an
+attacker retrained for it.
+
 ## Using the plugin
 
 ```ts

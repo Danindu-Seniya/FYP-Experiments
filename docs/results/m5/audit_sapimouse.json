@@ -1,0 +1,26 @@
+{
+  "people": 118,
+  "sessions": 236,
+  "movements": 30038,
+  "split": "meta",
+  "window_movements": 20,
+  "filter": "resynth:{\"duration\":\"quantise\",\"intervalMs\":50,\"intervalJitterMs\":2}",
+  "rows": [
+    {
+      "stage": "raw",
+      "probes_whole": 118,
+      "top1_whole": 0.576271186440678,
+      "top1_window": 0.4983922829581994,
+      "eer_window": 0.12948305713579028,
+      "chance_top1": 0.00847457627118644
+    },
+    {
+      "stage": "filtered, filter-aware attacker",
+      "probes_whole": 118,
+      "top1_whole": 0.059322033898305086,
+      "top1_window": 0.04918032786885246,
+      "eer_window": 0.328583438419504,
+      "chance_top1": 0.00847457627118644
+    }
+  ]
+}
