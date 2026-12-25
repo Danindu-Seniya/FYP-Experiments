@@ -26,6 +26,10 @@ For each movement (a run of moves ending at a press or a 300 ms pause):
    `quantumMs`, default) or `fitts` (MT = `fittsA` + `fittsB` x log2(D / `fittsWidthPx` + 1),
    defaults 150 ms, 120 ms, 32 px). The end time is fixed, so click and funnel
    timing do not move; the start shifts instead and the resting cursor emits nothing.
+   A movement cannot start before the previous sample, often a click's release.
+   When that gap is shorter than the new duration, the gap becomes the duration.
+   Under `fitts` this happens to about 40% of real movements, so `fitts` is not
+   free of the person's timing on real data (see `docs/results/m5-evidence.md`).
 3. **Path:** minimum-jerk profile s(u) = 10u^3 - 15u^4 + 6u^5 (Flash and Hogan,
    1985) along the straight line, plus a sideways bow (`bowSd` 0.06 of the
    distance), a velocity-peak shift (`skewSd` 0.12) and tremor (`tremorPx` 0.6).
